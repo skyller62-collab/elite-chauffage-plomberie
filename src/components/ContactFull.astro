@@ -1,0 +1,68 @@
+---
+const data = await import('../../content/sections/contact-full.json').then(m => m.default).catch(() => ({"titre_section":"Demandez votre devis gratuit","sous_titre":"Décrivez-nous votre projet, nous vous répondons rapidement et nous déplaçons pour estimer vos travaux sans engagement.","telephone":"03 20 89 02 80","email":"","horaires":"Lundi — Vendredi : 7h00 – 18h00\nSamedi : sur rendez-vous\nDimanche : fermé"}));
+---
+<section class="contact section-py" id="contact">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">Contact</div>
+      <h2 class="section-title">{data.titre_section}</h2>
+      {data.sous_titre && <p class="section-sub">{data.sous_titre}</p>}
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="ci-card">
+          <div class="ci-item">
+            <span class="ci-icon">📞</span>
+            <div>
+              <strong>Téléphone</strong>
+              <a href={"tel:" + data.telephone}>{data.telephone}</a>
+            </div>
+          </div>
+          {data.email && <div class="ci-item">
+            <span class="ci-icon">✉️</span>
+            <div><strong>Email</strong><a href={"mailto:" + data.email}>{data.email}</a></div>
+          </div>}
+          {data.horaires && <div class="ci-item">
+            <span class="ci-icon">🕐</span>
+            <div><strong>Horaires</strong><span set:html={data.horaires?.replace(/\n/g,'<br/>')} /></div>
+          </div>}
+        </div>
+        <a href={"tel:" + data.telephone} class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;">
+          📞 Appeler maintenant
+        </a>
+      </div>
+      <form class="contact-form" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="cf-group">
+          <input type="text" name="nom" placeholder="Votre nom" required />
+          <input type="tel" name="telephone" placeholder="Votre téléphone" required />
+        </div>
+        <textarea name="message" placeholder="Décrivez votre besoin..." rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          Envoyer ma demande →
+        </button>
+        <p class="cf-note">Réponse garantie sous 24h</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+.ci-card { background: color-mix(in srgb, var(--color-primary) 5%, white); border-radius: var(--radius); padding: 24px; }
+.ci-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+.ci-item:last-child { margin-bottom: 0; }
+.ci-icon { font-size: 24px; flex-shrink: 0; }
+.ci-item strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; margin-bottom: 4px; }
+.ci-item a { color: var(--color-primary); font-weight: 600; font-size: 17px; text-decoration: none; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.cf-group { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form input, .contact-form textarea {
+  padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: var(--radius-sm);
+  font-size: 15px; font-family: var(--font-body); width: 100%; outline: none;
+  transition: border-color .15s;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--color-primary); }
+.cf-note { font-size: 12px; color: #94a3b8; text-align: center; }
+@media (max-width: 768px) { .contact-inner { grid-template-columns: 1fr; } .cf-group { grid-template-columns: 1fr; } }
+</style>

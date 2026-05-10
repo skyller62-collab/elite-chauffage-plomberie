@@ -1,0 +1,29 @@
+---
+const data = await import('../../content/sections/certifications.json').then(m => m.default).catch(() => ({"titre_section":"Des garanties solides pour des travaux en toute confiance","intro":"Nos certifications attestent de notre niveau d'exigence technique et de notre engagement qualité. Elles vous protègent et vous permettent d'accéder aux aides de l'État.","certifications":[{"nom":"RGE","description":"Reconnu Garant de l'Environnement — vous donne accès aux aides MaPrimeRénov' et aux CEE"},{"nom":"Qualibat","description":"Certification nationale garantissant notre compétence technique et notre fiabilité"},{"nom":"Qualigaz","description":"Certification obligatoire pour toute intervention sur les installations gaz"},{"nom":"Garantie Décennale","description":"Couverture complète pendant 10 ans sur tous les travaux réalisés"}]}));
+---
+<section class="certs section-py">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">Certifications</div>
+      <h2 class="section-title">{data.titre_section}</h2>
+      {data.intro && <p class="section-sub">{data.intro}</p>}
+    </div>
+    <div class="certs-grid">
+      {data.certifications?.map((cert) => (
+        <div class="cert-card">
+          {cert.logo && <img src={cert.logo} alt={cert.nom} />}
+          <strong>{cert.nom}</strong>
+          {cert.description && <p>{cert.description}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.certs-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.cert-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: var(--radius); min-width: 140px; text-align: center; }
+.cert-card img { height: 60px; object-fit: contain; }
+.cert-card strong { font-size: 13px; }
+.cert-card p { font-size: 12px; color: #94a3b8; }
+</style>

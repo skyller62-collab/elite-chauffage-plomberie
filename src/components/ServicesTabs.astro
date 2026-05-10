@@ -1,0 +1,59 @@
+---
+const data = await import('../../content/sections/services-tabs.json').then(m => m.default).catch(() => ({"titre_section":"Nos domaines d'intervention","categories":[{"nom_onglet":"Chauffage","titre":"Installation & entretien de chauffage à Lille","description":"Spécialistes du chauffage central, nous installons, entretenons et remplaçons vos équipements de chauffage. Chaudière gaz, pompe à chaleur, plancher chauffant — nous vous guidons vers la solution la plus économique et la plus adaptée à votre logement.","services":"Installation chaudière gaz, Remplacement cumulus, Entretien annuel chaudière, Pompe à chaleur air/eau, Plancher chauffant hydraulique, Dépannage chauffage urgence","image":"/images/chauffage.jpg"},{"nom_onglet":"Plomberie","titre":"Plomberie générale à Lille et alentours","description":"Fuite d'eau, canalisation bouchée, robinetterie à changer — nous intervenons rapidement pour tous vos problèmes de plomberie, que vous soyez particulier ou professionnel. Diagnostic précis, intervention propre, tarifs transparents.","services":"Détection et réparation de fuites, Débouchage canalisation, Remplacement robinetterie, Installation cumulus électrique, Réparation chauffe-eau, Mise aux normes plomberie","image":"/images/plomberie.jpg"},{"nom_onglet":"Salle de bain","titre":"Rénovation de salle de bain clé en main","description":"De la conception à la pose, nous rénovons votre salle de bain de A à Z. Douche à l'italienne, baignoire, vasque, carrelage — un seul interlocuteur pour tous les corps de métier. Devis détaillé avant le début des travaux.","services":"Douche à l'italienne, Remplacement baignoire, Installation vasque et meuble, Pose de carrelage, Aménagement PMR, Rénovation complète salle de bain","image":"/images/salle-de-bain.jpg"}]}));
+let activeTab = 0;
+---
+<section class="services-tabs section-py" id="services">
+  <div class="container">
+    <div class="section-header center">
+      <h2 class="section-title">{data.titre_section}</h2>
+    </div>
+    <div class="tabs-nav">
+      {data.categories?.map((cat, i) => (
+        <button class={"tab-btn" + (i === 0 ? " active" : "")} data-tab={i} onclick="switchTab(this,event)">{cat.nom_onglet}</button>
+      ))}
+    </div>
+    <div class="tabs-body">
+      {data.categories?.map((cat, i) => (
+        <div class={"tab-panel" + (i === 0 ? " active" : "")} data-panel={i}>
+          <div class="tab-content">
+            <div class="tab-text">
+              <h3>{cat.titre}</h3>
+              <p>{cat.description}</p>
+              {cat.services && <ul class="tab-services">
+                {cat.services.split(',').map((s) => <li>{s.trim()}</li>)}
+              </ul>}
+            </div>
+            {cat.image && <div class="tab-image"><img src={cat.image} alt={cat.titre} loading="lazy" /></div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+function switchTab(btn, e) {
+  const idx = btn.dataset.tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelector('.tab-panel[data-panel="' + idx + '"]').classList.add('active');
+}
+</script>
+
+<style>
+.tabs-nav { display: flex; gap: 4px; border-bottom: 2px solid #e2e8f0; margin-bottom: 36px; flex-wrap: wrap; }
+.tab-btn { padding: 12px 24px; border: none; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: #64748b; border-bottom: 3px solid transparent; margin-bottom: -2px; font-family: var(--font-body); transition: all .15s; }
+.tab-btn:hover { color: var(--color-primary); }
+.tab-btn.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tab-content { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.tab-text h3 { font-size: 26px; margin-bottom: 14px; }
+.tab-text p { color: #64748b; line-height: 1.7; margin-bottom: 20px; }
+.tab-services { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab-services li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+.tab-services li::before { content: ''; width: 6px; height: 6px; background: var(--color-primary); border-radius: 50%; flex-shrink: 0; }
+.tab-image img { border-radius: var(--radius-lg); width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: var(--shadow-lg); }
+@media (max-width: 768px) { .tab-content { grid-template-columns: 1fr; } .tab-services { grid-template-columns: 1fr; } }
+</style>

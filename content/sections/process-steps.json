@@ -1,0 +1,26 @@
+{
+  "titre_section": "Comment se déroule une intervention ?",
+  "sous_titre": "Un processus simple et transparent, de votre premier appel à la fin du chantier.",
+  "etapes": [
+    {
+      "icone": "📞",
+      "titre": "Vous nous appelez",
+      "description": "Décrivez-nous votre besoin par téléphone. Nous évaluons la situation et convenons d'un rendez-vous dans les meilleurs délais."
+    },
+    {
+      "icone": "📋",
+      "titre": "Devis gratuit sur place",
+      "description": "Pierre ou l'un de nos techniciens se déplace, diagnostique et vous remet un devis clair et détaillé. Aucune surprise sur la facture finale."
+    },
+    {
+      "icone": "🔧",
+      "titre": "Intervention soignée",
+      "description": "Nos artisans interviennent avec leur propre matériel, dans le respect de votre logement. Le chantier est laissé propre après chaque intervention."
+    },
+    {
+      "icone": "✅",
+      "titre": "Garantie et suivi",
+      "description": "Chaque intervention est garantie. Nous restons disponibles après le chantier pour répondre à vos questions."
+    }
+  ]
+}

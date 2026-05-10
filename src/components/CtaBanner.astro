@@ -1,0 +1,21 @@
+---
+const data = await import('../../content/sections/cta-banner.json').then(m => m.default).catch(() => ({"titre":"Un projet de chauffage ou de salle de bain ?","sous_titre":"Devis gratuit, réponse rapide, artisan certifié RGE. Profitez des aides de l'État avec Elite Chauffage Plomberie.","cta":"Appeler le 03 20 89 02 80"}));
+---
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <div class="cta-text">
+      <h2>{data.titre}</h2>
+      {data.sous_titre && <p>{data.sous_titre}</p>}
+    </div>
+    <a href="tel:03 20 89 02 80" class="btn btn-white btn-lg">
+      📞 {data.cta || "Nous appeler"}
+    </a>
+  </div>
+</section>
+
+<style>
+.cta-banner { background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, var(--color-secondary))); padding: 60px 0; }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.cta-text h2 { font-size: clamp(24px,4vw,36px); color: #fff; margin-bottom: 8px; }
+.cta-text p { color: rgba(255,255,255,.85); font-size: 17px; }
+</style>

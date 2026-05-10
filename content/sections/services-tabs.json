@@ -1,0 +1,26 @@
+{
+  "titre_section": "Nos domaines d'intervention",
+  "categories": [
+    {
+      "nom_onglet": "Chauffage",
+      "titre": "Installation & entretien de chauffage à Lille",
+      "description": "Spécialistes du chauffage central, nous installons, entretenons et remplaçons vos équipements de chauffage. Chaudière gaz, pompe à chaleur, plancher chauffant — nous vous guidons vers la solution la plus économique et la plus adaptée à votre logement.",
+      "services": "Installation chaudière gaz, Remplacement cumulus, Entretien annuel chaudière, Pompe à chaleur air/eau, Plancher chauffant hydraulique, Dépannage chauffage urgence",
+      "image": "/images/chauffage.jpg"
+    },
+    {
+      "nom_onglet": "Plomberie",
+      "titre": "Plomberie générale à Lille et alentours",
+      "description": "Fuite d'eau, canalisation bouchée, robinetterie à changer — nous intervenons rapidement pour tous vos problèmes de plomberie, que vous soyez particulier ou professionnel. Diagnostic précis, intervention propre, tarifs transparents.",
+      "services": "Détection et réparation de fuites, Débouchage canalisation, Remplacement robinetterie, Installation cumulus électrique, Réparation chauffe-eau, Mise aux normes plomberie",
+      "image": "/images/plomberie.jpg"
+    },
+    {
+      "nom_onglet": "Salle de bain",
+      "titre": "Rénovation de salle de bain clé en main",
+      "description": "De la conception à la pose, nous rénovons votre salle de bain de A à Z. Douche à l'italienne, baignoire, vasque, carrelage — un seul interlocuteur pour tous les corps de métier. Devis détaillé avant le début des travaux.",
+      "services": "Douche à l'italienne, Remplacement baignoire, Installation vasque et meuble, Pose de carrelage, Aménagement PMR, Rénovation complète salle de bain",
+      "image": "/images/salle-de-bain.jpg"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+const data = await import('../../content/sections/zone-intervention.json').then(m => m.default).catch(() => ({"titre_section":"Notre zone d'intervention","texte_intro":"Basés à Lille, nous intervenons dans toute la métropole lilloise et les Hauts-de-France. Nous nous engageons à intervenir rapidement, que vous soyez en ville ou en périphérie.","villes":"Lille\nVilleneuve-d'Ascq\nRoubaix\nTourcoing\nMarcq-en-Barœul\nLambersart\nWattrelos\nMons-en-Barœul\nLoos\nHellemmes\nSeclin\nFaches-Thumesnil\nLezennes\nArmentières\nHaubourdin\nLa Bassée\nBéthune\nLens\nDouai","delai":"Intervention sous 48h — Urgences traitées en priorité"}));
+const villes = data.villes?.split('\n').filter(Boolean) || [];
+---
+<section class="zone section-py" id="zone">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">Zone d'intervention</div>
+      <h2 class="section-title">{data.titre_section}</h2>
+      {data.texte_intro && <p class="section-sub">{data.texte_intro}</p>}
+    </div>
+    <div class="zone-inner">
+      <div class="zone-villes">
+        {villes.map((v) => <span class="zone-tag">📍 {v.trim()}</span>)}
+      </div>
+      {data.delai && <div class="zone-delai"><strong>⚡ {data.delai}</strong></div>}
+    </div>
+  </div>
+</section>
+
+<style>
+.zone { background: color-mix(in srgb, var(--color-primary) 4%, white); }
+.zone-villes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
+.zone-tag { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+.zone-delai { text-align: center; background: var(--color-primary); color: #fff; padding: 14px 28px; border-radius: var(--radius); display: inline-block; font-size: 16px; }
+.zone-inner { text-align: center; }
+</style>

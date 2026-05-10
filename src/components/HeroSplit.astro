@@ -1,0 +1,35 @@
+---
+const data = await import('../../content/sections/hero-split.json').then(m => m.default).catch(() => ({"titre":"Votre expert chauffage & plomberie à Lille depuis 12 ans","sous_titre":"Intervention rapide, devis gratuit et transparent. Pierre et son équipe s'engagent sur la qualité et la ponctualité pour tous vos travaux de plomberie, chauffage et salle de bain.","cta":"Demander un devis gratuit","points_forts":["Intervention rapide sur Lille et Hauts-de-France","Devis gratuit, transparent, sans mauvaise surprise","12 ans d'expérience, 5 certifications professionnelles","Particuliers et professionnels"]}));
+---
+<section class="hero-split" id="hero">
+  <div class="container hs-inner">
+    <div class="hs-text">
+      <div class="tag">✓ autre à Lille</div>
+      <h1>{data.titre}</h1>
+      <p>{data.sous_titre}</p>
+      {data.points_forts && <ul class="hs-points">
+        {data.points_forts.map((p) => <li><span class="check">✓</span> {p}</li>)}
+      </ul>}
+      <div class="hs-ctas">
+        <a href="tel:03 20 89 02 80" class="btn btn-primary">📞 03 20 89 02 80</a>
+        <a href="#services" class="btn btn-secondary">{data.cta}</a>
+      </div>
+    </div>
+    <div class="hs-image">
+      <img src={data.image || '/images/hero.jpg'} alt="Elite Chauffage Plomberie" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<style>
+.hero-split { padding: clamp(60px,8vw,100px) 0; background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 5%, white) 0%, white 100%); }
+.hs-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hs-text h1 { font-size: clamp(32px,4.5vw,52px); margin-bottom: 16px; }
+.hs-text p { font-size: 18px; color: #64748b; margin-bottom: 28px; line-height: 1.7; }
+.hs-points { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 10px; }
+.hs-points li { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.check { width: 22px; height: 22px; background: var(--color-primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.hs-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hs-image img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+@media (max-width: 768px) { .hs-inner { grid-template-columns: 1fr; } .hs-image { order: -1; } }
+</style>

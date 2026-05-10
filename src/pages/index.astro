@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSplit from '../components/HeroSplit.astro';
+import Certifications from '../components/Certifications.astro';
+import ServicesTabs from '../components/ServicesTabs.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import AboutClassic from '../components/AboutClassic.astro';
+import TestimonialsFeatured from '../components/TestimonialsFeatured.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import GalleryBeforeAfter from '../components/GalleryBeforeAfter.astro';
+import ZoneIntervention from '../components/ZoneIntervention.astro';
+import ContactFull from '../components/ContactFull.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+---
+<Layout title="Elite Chauffage Plomberie — autre à Lille">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="nav-logo"><span class="nav-logo-text">Elite Chauffage Plomberie</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">À propos</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:03 20 89 02 80" class="btn btn-primary nav-cta">
+        📞 03 20 89 02 80
+      </a>
+    </div>
+  </header>
+
+  <HeroSplit />
+  <Certifications />
+  <ServicesTabs />
+  <ProcessSteps />
+  <AboutClassic />
+  <TestimonialsFeatured />
+  <GalleryGrid />
+  <GalleryBeforeAfter />
+  <ZoneIntervention />
+  <ContactFull />
+  <CtaBanner />
+  <Faq />
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Elite Chauffage Plomberie</strong>
+        <span>autre à Lille</span>
+      </div>
+      <div class="footer-contact">
+        <a href="tel:03 20 89 02 80">03 20 89 02 80</a>
+        
+        
+      </div>
+      <div class="footer-copy">
+        © 2026 Elite Chauffage Plomberie
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 20px; }
+.nav-logo-text { font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--color-primary); }
+.nav-logo-img { height: 40px; object-fit: contain; }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { text-decoration: none; color: var(--color-text); font-weight: 500; font-size: 15px; transition: color .15s; }
+.nav-links a:hover { color: var(--color-primary); }
+.nav-cta { padding: 10px 20px; font-size: 14px; }
+.site-footer { background: #0f172a; color: #94a3b8; padding: 40px 0; margin-top: 60px; }
+.footer-inner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: center; }
+.footer-brand strong { display: block; color: #fff; font-size: 17px; font-family: var(--font-heading); }
+.footer-contact { display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.footer-contact a { color: #94a3b8; text-decoration: none; font-size: 14px; }
+.footer-contact a:hover { color: #fff; }
+.footer-copy { text-align: right; font-size: 12px; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .footer-inner { grid-template-columns: 1fr; text-align: center; }
+  .footer-copy { text-align: center; }
+}
+</style>

@@ -1,0 +1,173 @@
+---
+export interface Props { title?: string; description?: string; }
+const { title = "Elite Chauffage Plomberie", description = "Elite Chauffage Plomberie — autre à Lille" } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <slot />
+  <!-- Sticky phone button mobile -->
+  <a href="tel:03 20 89 02 80" class="sticky-phone" aria-label="Appeler">
+    📞 <span>03 20 89 02 80</span>
+  </a>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --color-primary: #0052a3;
+    --color-secondary: #60d0eb;
+    --color-bg: #ffffff;
+    --color-text: #1e293b;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --radius: 6px;
+    --radius-sm: calc(6px * 0.6);
+    --radius-lg: calc(6px * 1.5);
+    --shadow: 0 4px 24px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,.12);
+    --max-w: 1160px;
+    --section-py: clamp(60px, 8vw, 100px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  a { color: var(--color-primary); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+  .section-py { padding: var(--section-py) 0; }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 18px;
+    color: #64748b;
+    max-width: 600px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .section-header { margin-bottom: 48px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto 48px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: var(--font-body);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .btn-secondary:hover { background: var(--color-primary); color: #fff; }
+
+  .btn-white { background: #fff; color: var(--color-primary); }
+  .btn-white:hover { background: #f8fafc; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+    margin-bottom: 14px;
+  }
+
+  /* Sticky phone */
+  .sticky-phone {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    gap: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .sticky-phone { display: inline-flex; align-items: center; }
+    body { padding-bottom: 80px; }
+  }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  @media (max-width: 900px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+</style>

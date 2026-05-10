@@ -1,0 +1,34 @@
+---
+const data = await import('../../content/sections/gallery-grid.json').then(m => m.default).catch(() => ({"titre_section":"Nos réalisations","sous_titre":"Quelques exemples de chantiers réalisés à Lille et dans les Hauts-de-France","photos":[{"legende":"Installation chaudière gaz à condensation","lieu":"Lille (59)"},{"legende":"Rénovation salle de bain complète","lieu":"Villeneuve-d'Ascq (59)"},{"legende":"Douche à l'italienne sur mesure","lieu":"Marcq-en-Barœul (59)"},{"legende":"Remplacement cumulus électrique","lieu":"Roubaix (59)"},{"legende":"Installation pompe à chaleur air/eau","lieu":"Tourcoing (59)"},{"legende":"Réfection complète plomberie appartement","lieu":"Lambersart (59)"}]}));
+---
+<section class="gallery section-py" id="realisations">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">Réalisations</div>
+      <h2 class="section-title">{data.titre_section}</h2>
+      {data.sous_titre && <p class="section-sub">{data.sous_titre}</p>}
+    </div>
+    <div class="gallery-grid">
+      {data.photos?.map((photo) => (
+        <div class="gallery-item">
+          <img src={photo.image || '/images/realisation.jpg'} alt={photo.legende || 'Réalisation'} loading="lazy" />
+          {(photo.legende || photo.lieu) && <div class="gallery-caption">
+            {photo.legende && <strong>{photo.legende}</strong>}
+            {photo.lieu && <span>{photo.lieu}</span>}
+          </div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery-item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.7)); padding: 20px 14px 12px; color: #fff; }
+.gallery-caption strong { display: block; font-size: 14px; }
+.gallery-caption span { font-size: 12px; opacity: .8; }
+@media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2,1fr); } }
+</style>

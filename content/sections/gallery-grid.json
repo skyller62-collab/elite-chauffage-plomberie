@@ -1,0 +1,30 @@
+{
+  "titre_section": "Nos réalisations",
+  "sous_titre": "Quelques exemples de chantiers réalisés à Lille et dans les Hauts-de-France",
+  "photos": [
+    {
+      "legende": "Installation chaudière gaz à condensation",
+      "lieu": "Lille (59)"
+    },
+    {
+      "legende": "Rénovation salle de bain complète",
+      "lieu": "Villeneuve-d'Ascq (59)"
+    },
+    {
+      "legende": "Douche à l'italienne sur mesure",
+      "lieu": "Marcq-en-Barœul (59)"
+    },
+    {
+      "legende": "Remplacement cumulus électrique",
+      "lieu": "Roubaix (59)"
+    },
+    {
+      "legende": "Installation pompe à chaleur air/eau",
+      "lieu": "Tourcoing (59)"
+    },
+    {
+      "legende": "Réfection complète plomberie appartement",
+      "lieu": "Lambersart (59)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+---
+const data = await import('../../content/sections/process-steps.json').then(m => m.default).catch(() => ({"titre_section":"Comment se déroule une intervention ?","sous_titre":"Un processus simple et transparent, de votre premier appel à la fin du chantier.","etapes":[{"icone":"📞","titre":"Vous nous appelez","description":"Décrivez-nous votre besoin par téléphone. Nous évaluons la situation et convenons d'un rendez-vous dans les meilleurs délais."},{"icone":"📋","titre":"Devis gratuit sur place","description":"Pierre ou l'un de nos techniciens se déplace, diagnostique et vous remet un devis clair et détaillé. Aucune surprise sur la facture finale."},{"icone":"🔧","titre":"Intervention soignée","description":"Nos artisans interviennent avec leur propre matériel, dans le respect de votre logement. Le chantier est laissé propre après chaque intervention."},{"icone":"✅","titre":"Garantie et suivi","description":"Chaque intervention est garantie. Nous restons disponibles après le chantier pour répondre à vos questions."}]}));
+---
+<section class="process section-py" id="process">
+  <div class="container">
+    <div class="section-header center">
+      <h2 class="section-title">{data.titre_section}</h2>
+      {data.sous_titre && <p class="section-sub">{data.sous_titre}</p>}
+    </div>
+    <div class="process-steps">
+      {data.etapes?.map((etape, i) => (
+        <div class="process-step">
+          <div class="ps-num">{i + 1}</div>
+          <div class="ps-icon">{etape.icone}</div>
+          <h3>{etape.titre}</h3>
+          <p>{etape.description}</p>
+          {i < (data.etapes.length - 1) && <div class="ps-arrow">→</div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.process { background: color-mix(in srgb, var(--color-primary) 4%, white); }
+.process-steps { display: flex; gap: 0; align-items: flex-start; position: relative; }
+.process-step { flex: 1; text-align: center; padding: 24px 20px; position: relative; }
+.ps-num { width: 40px; height: 40px; background: var(--color-primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; margin: 0 auto 12px; }
+.ps-icon { font-size: 32px; margin-bottom: 12px; }
+.process-step h3 { font-size: 17px; margin-bottom: 8px; }
+.process-step p { font-size: 14px; color: #64748b; line-height: 1.5; }
+.ps-arrow { position: absolute; right: -12px; top: 40px; font-size: 20px; color: var(--color-primary); z-index: 1; }
+@media (max-width: 768px) { .process-steps { flex-direction: column; } .ps-arrow { display: none; } }
+</style>

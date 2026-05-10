@@ -1,0 +1,136 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+locale: fr
+
+collections:
+  - name: settings
+    label: "⚙️ Paramètres généraux"
+    files:
+      - name: global
+        label: "Infos de l'entreprise"
+        file: content/settings.json
+        fields:
+          - { label: "Nom de l'entreprise", name: nom, widget: string }
+          - { label: "Téléphone", name: telephone, widget: string }
+          - { label: "Email", name: email, widget: string, required: false }
+          - { label: "Adresse", name: adresse, widget: string, required: false }
+          - { label: "Horaires", name: horaires, widget: text, required: false }
+          - { label: "Slogan", name: slogan, widget: string, required: false }
+
+  - name: sections
+    label: "📝 Contenu du site"
+    files:
+      - name: hero-split
+        label: "⬛ Hero Split"
+        file: content/sections/hero-split.json
+        fields:
+          - { label: "Titre principal", name: "titre", widget: string, required: true }
+          - { label: "Description courte", name: "sous_titre", widget: text, required: false }
+          - { label: "Texte du bouton", name: "cta", widget: string, required: false }
+          - { label: "3 points forts (coches vertes)", name: "points_forts", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+          - { label: "Photo principale", name: "image", widget: image, required: false }
+          - { label: "Image à droite", name: "image_droite", widget: boolean, required: false }
+      - name: certifications
+        label: "🏅 Certifications & Labels"
+        file: content/sections/certifications.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Sous-titre", name: "intro", widget: string, required: false }
+          - { label: "Certifications", name: "certifications", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+      - name: services-tabs
+        label: "📑 Services par Onglets"
+        file: content/sections/services-tabs.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Catégories d'onglets", name: "categories", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+      - name: process-steps
+        label: "1️⃣ Comment ça marche"
+        file: content/sections/process-steps.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Sous-titre", name: "sous_titre", widget: string, required: false }
+          - { label: "Étapes", name: "etapes", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+      - name: about-classic
+        label: "👤 À Propos Classique"
+        file: content/sections/about-classic.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Présentation", name: "texte", widget: markdown, required: false }
+          - { label: "Photo du dirigeant", name: "photo", widget: image, required: false }
+          - { label: "Signature (Prénom Nom, Fondateur)", name: "signature", widget: string, required: false }
+          - { label: "Année de création", name: "annee_creation", widget: string, required: false }
+      - name: testimonials-featured
+        label: "💬 Témoignage Vedette"
+        file: content/sections/testimonials-featured.json
+        fields:
+          - { label: "Titre de la section", name: "titre_section", widget: string, required: false }
+          - { label: "Citation", name: "citation", widget: text, required: false }
+          - { label: "Prénom et Nom", name: "prenom_nom", widget: string, required: false }
+          - { label: "Détails (ex: Paris 15e, Plomberie complète)", name: "details", widget: string, required: false }
+          - { label: "Photo du client (optionnel)", name: "photo", widget: image, required: false }
+      - name: gallery-grid
+        label: "🖼️ Galerie de Réalisations"
+        file: content/sections/gallery-grid.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Sous-titre", name: "sous_titre", widget: string, required: false }
+          - { label: "Photos", name: "photos", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+      - name: gallery-before-after
+        label: "↔️ Avant / Après"
+        file: content/sections/gallery-before-after.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Comparaisons", name: "comparaisons", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }
+      - name: zone-intervention
+        label: "📍 Zone d'Intervention"
+        file: content/sections/zone-intervention.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Texte d'introduction", name: "texte_intro", widget: text, required: false }
+          - { label: "Liste des villes (une par ligne)", name: "villes", widget: text, required: false }
+          - { label: "Départements couverts (ex: 75, 92, 93)", name: "departements", widget: string, required: false }
+          - { label: "Délai d'intervention (ex: sous 24h)", name: "delai", widget: string, required: false }
+      - name: contact-full
+        label: "📞 Contact Complet"
+        file: content/sections/contact-full.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Sous-titre", name: "sous_titre", widget: string, required: false }
+          - { label: "Téléphone", name: "telephone", widget: string, required: true }
+          - { label: "Email", name: "email", widget: string, required: false }
+          - { label: "Adresse complète", name: "adresse", widget: string, required: false }
+          - { label: "Horaires d'ouverture", name: "horaires", widget: text, required: false }
+          - { label: "Champs du formulaire", name: "champs_formulaire", widget: select, options: ["simple (nom, tel, message)", "complet (+ email, type de prestation)", "devis (+ surface, urgence)"], required: false }
+      - name: cta-banner
+        label: "📣 Bannière CTA"
+        file: content/sections/cta-banner.json
+        fields:
+          - { label: "Titre", name: "titre", widget: string, required: false }
+          - { label: "Sous-titre", name: "sous_titre", widget: string, required: false }
+          - { label: "Texte du bouton", name: "cta", widget: string, required: false }
+          - { label: "Style de bannière", name: "style", widget: select, options: ["couleur primaire", "sombre", "dégradé"], required: false }
+      - name: faq
+        label: "❓ Questions Fréquentes"
+        file: content/sections/faq.json
+        fields:
+          - { label: "Titre", name: "titre_section", widget: string, required: false }
+          - { label: "Questions / Réponses", name: "questions", widget: list, allow_add: true, required: false, fields: [
+            { label: "Contenu", name: "valeur", widget: string }
+          ] }

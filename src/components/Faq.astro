@@ -1,0 +1,29 @@
+---
+const data = await import('../../content/sections/faq.json').then(m => m.default).catch(() => ({"titre_section":"Questions fréquentes","questions":[{"question":"Le devis est-il vraiment gratuit et sans engagement ?","reponse":"Oui, totalement. Nous nous déplaçons chez vous pour évaluer vos travaux et vous remettre un devis détaillé, sans aucun frais et sans engagement de votre part. Vous avez tout le temps de comparer et de réfléchir."},{"question":"Êtes-vous certifiés RGE ? Puis-je bénéficier de MaPrimeRénov' ?","reponse":"Oui, nous sommes certifiés RGE (Reconnu Garant de l'Environnement). Cette certification vous permet de bénéficier des aides de l'État comme MaPrimeRénov', les Certificats d'Économie d'Énergie (CEE) et l'éco-PTZ pour vos travaux de chauffage et d'isolation. Nous vous accompagnons dans les démarches."},{"question":"Combien de temps dure l'installation d'une chaudière ?","reponse":"Le remplacement d'une chaudière prend en général une journée complète pour une installation standard. Si des modifications importantes de la tuyauterie sont nécessaires, le chantier peut s'étendre sur 2 jours. Nous vous indiquons la durée précise dans votre devis."},{"question":"Intervenez-vous aussi pour les professionnels et les copropriétés ?","reponse":"Oui. Nous travaillons aussi bien pour les particuliers que pour les professionnels, syndics de copropriété, bailleurs et collectivités. Nous pouvons établir des contrats d'entretien annuel pour votre chaudière ou vos installations de plomberie."},{"question":"Quelle garantie sur vos travaux ?","reponse":"Tous nos travaux sont couverts par notre Garantie Décennale pendant 10 ans. Pour les petits dépannages, nous appliquons une garantie de 1 an sur les pièces posées et la main-d'œuvre. Vous êtes protégé en cas de problème."},{"question":"Que faire en cas de fuite d'eau urgente ?","reponse":"En premier lieu, coupez l'arrivée d'eau générale (vanne d'arrêt généralement sous l'évier ou près du compteur). Appelez-nous ensuite au 03 20 89 02 80 — nous traitons les urgences en priorité et intervenons dans les meilleurs délais sur Lille et la métropole."}]}));
+---
+<section class="faq section-py" id="faq">
+  <div class="container" style="max-width:760px;">
+    <div class="section-header center">
+      <div class="tag">FAQ</div>
+      <h2 class="section-title">{data.titre_section}</h2>
+    </div>
+    <div class="faq-list">
+      {data.questions?.map((q, i) => (
+        <details class="faq-item">
+          <summary>{q.question}</summary>
+          <div class="faq-answer">{q.reponse}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border: 1px solid #e2e8f0; border-radius: var(--radius); overflow: hidden; }
+.faq-item summary { padding: 18px 20px; cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.faq-item summary::after { content: '+'; font-size: 20px; color: var(--color-primary); transition: transform .2s; flex-shrink: 0; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item[open] summary { color: var(--color-primary); }
+.faq-answer { padding: 0 20px 20px; color: #64748b; line-height: 1.7; }
+</style>
